@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hekaya AI - حكاية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;400;700;900&family=Cairo:wght@400;700;900&family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+      :root {
+        --bg-color: #050505;
+        --text-color: #ffffff;
+        --card-bg: rgba(255, 255, 255, 0.03);
+        --border-color: rgba(255, 255, 255, 0.1);
+        --accent-primary: #7c3aed;
+        --accent-secondary: #db2777;
+        --font-size-base: 16px;
+        --narrator-bg: #000000;
+        --narrator-text: #ffffff;
+        --input-bg: rgba(255, 255, 255, 0.05);
+      }
+
+      [data-theme='light'] {
+        --bg-color: #f0f2f5;
+        --text-color: #0f172a;
+        --card-bg: #ffffff;
+        --border-color: #cbd5e1;
+        --narrator-bg: #18181b;
+        --narrator-text: #ffffff;
+        --input-bg: #ffffff;
+      }
+
+      body {
+        font-family: 'Vazirmatn', sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        font-size: var(--font-size-base);
+        min-height: 100vh;
+        transition: background-color 0.3s, color 0.3s;
+        overflow-x: hidden;
+      }
+
+      .vibrant-glass {
+        background: var(--card-bg);
+        backdrop-filter: blur(20px);
+        border: 1px solid var(--border-color);
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .mesh-bg {
+        position: fixed;
+        top: 0; left: 0; width: 100%; height: 100%;
+        z-index: -1;
+        overflow: hidden;
+        pointer-events: none;
+      }
+      .blob {
+        position: absolute;
+        width: 60vw; height: 60vw;
+        border-radius: 50%;
+        filter: blur(100px);
+        opacity: 0.15;
+        animation: float 25s infinite alternate ease-in-out;
+      }
+      .blob-1 { background: var(--accent-primary); top: -20%; left: -20%; }
+      .blob-2 { background: var(--accent-secondary); bottom: -20%; right: -20%; animation-delay: -7s; }
+
+      @keyframes float {
+        0% { transform: translate(0, 0) scale(1); }
+        100% { transform: translate(15%, 15%) scale(1.2); }
+      }
+
+      .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+      .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+      .custom-scroll::-webkit-scrollbar-thumb { background: var(--accent-primary); border-radius: 10px; opacity: 0.5; }
+
+      .card-wide {
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+      .card-wide:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+      }
+      
+      .narrator-bubble {
+        background-color: var(--narrator-bg) !important;
+        color: var(--narrator-text) !important;
+      }
+
+      .app-input {
+        background-color: var(--input-bg) !important;
+        color: var(--text-color) !important;
+      }
+    </style>
+    <script type="importmap">
+    {
+      "imports": {
+        "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+        "@google/genai": "https://esm.sh/@google/genai@^1.41.0",
+        "lucide-react": "https://esm.sh/lucide-react@^0.572.0",
+        "react/": "https://esm.sh/react@^19.2.4/",
+        "react": "https://esm.sh/react@^19.2.4"
+      }
+    }
+    </script>
+  <link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div class="mesh-bg">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+    </div>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
